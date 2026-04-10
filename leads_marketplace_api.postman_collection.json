@@ -1,0 +1,234 @@
+{
+	"info": {
+		"_postman_id": "8a2f4c7d-3e5b-4a2c-9d1e-bf8c2a4d3e5f",
+		"name": "Leads Marketplace API",
+		"description": "API collection for testing the Leads Marketplace backend.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Setup & Admin",
+			"item": [
+				{
+					"name": "Seed Test Users",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "{{apiKey}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/leads/seed",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"leads",
+								"seed"
+							]
+						},
+						"description": "Populates initial users (Seller ID 1, Buyer ID 2)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Leads (Seller)",
+			"item": [
+				{
+					"name": "Upload Lead",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "{{apiKey}}",
+								"type": "text"
+							},
+							{
+								"key": "x-user-id",
+								"value": "1",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Acme Corp\",\n  \"phone\": \"+12025550171\",\n  \"email\": \"contact@acme.com\",\n  \"city\": \"Metropolis\",\n  \"category\": \"Plumbing\",\n  \"price\": 150\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/leads/upload",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"leads",
+								"upload"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Marketplace (Buyer)",
+			"item": [
+				{
+					"name": "List Available Leads",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "{{apiKey}}",
+								"type": "text"
+							},
+							{
+								"key": "x-user-id",
+								"value": "2",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/leads",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"leads"
+							]
+						},
+						"description": "Lists all unsold leads with masked contact info."
+					},
+					"response": []
+				},
+				{
+					"name": "Buy Lead",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "{{apiKey}}",
+								"type": "text"
+							},
+							{
+								"key": "x-user-id",
+								"value": "2",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"leadId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/leads/buy",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"leads",
+								"buy"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List My Purchases",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "{{apiKey}}",
+								"type": "text"
+							},
+							{
+								"key": "x-user-id",
+								"value": "2",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/leads/my-purchases",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"leads",
+								"my-purchases"
+							]
+						},
+						"description": "Lists all leads purchased by the buyer with unmasked contact info."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:5001",
+			"type": "string"
+		},
+		{
+			"key": "apiKey",
+			"value": "sk_live_123456",
+			"type": "string"
+		}
+	]
+}

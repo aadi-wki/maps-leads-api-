@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: lead-factory-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: lead_user
+      POSTGRES_PASSWORD: lead_password
+      POSTGRES_DB: lead_db
+    ports:
+      - '15432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  adminer:
+    image: adminer:latest
+    container_name: lead-factory-adminer
+    restart: always
+    ports:
+      - '8080:8080'
+
+volumes:
+  pgdata:
